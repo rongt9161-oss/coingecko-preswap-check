@@ -1,8 +1,7 @@
 # Superteam Earn submission — Long Tail: Consumer Apps
 
-**Status:** Built + verified locally 2026-12-07. GitHub repo NOT yet
-created, Pages NOT enabled, video NOT yet on YouTube — all pending the
-user's go-ahead (see RESULTS.md). Latest-submit target: 2026-12-14.
+**Status:** Repo live, Pages live + verified, narrated demo video on
+YouTube (unlisted). User approved filing 2026-12-07. Latest-submit target: 2026-12-14.
 Listing: https://superteam.fun/earn/listing/long-tail-consumer-apps-with-coingecko-data/
 Submit via the human account @courageous-maroon-33.
 
@@ -85,17 +84,16 @@ explains the bands and says when a check could not run.
 
 ## Links
 - **Live demo:** https://rongt9161-oss.github.io/coingecko-preswap-check/
-  (TO FILL after Pages is enabled — hosted demo with three pre-run
-  example verdicts; live checks run from the local server.)
+  (hosted demo with three pre-run example verdicts; live checks run
+  from the local server.)
 - **GitHub repo:** https://github.com/rongt9161-oss/coingecko-preswap-check
-  (TO FILL after the repo is created and pushed.)
-- **Demo video (≤3 min):** (TO FILL after YouTube upload — local file:
-  `video/preswap-check-demo.mp4`, 114 s, 1280×720; risky mint →
-  AVOID → USDC → SAFE → AVA CAUTION. Currently captioned, no narration
-  track — narration script in `video/narration-script.md`.)
+- **Demo video (≤3 min):** https://www.youtube.com/watch?v=OHz4jwaYXYA
+  (YouTube, unlisted; narrated, 115 s, 1280×720; risky mint → AVOID →
+  USDC → SAFE → AVA CAUTION. Narration script in
+  `video/narration-script.md`.)
 - **Today's checks (in repo):**
   https://github.com/rongt9161-oss/coingecko-preswap-check/blob/main/reports/2026-12-07/checks/
-  (TO FILL after push — 6 memos + 6 verdicts, JSON.)
+  (6 memos + 6 verdicts, JSON.)
 
 ## Tech
 Node.js (standard library only, zero dependencies) · CoinGecko API
