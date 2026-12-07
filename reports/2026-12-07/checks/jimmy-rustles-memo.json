@@ -1,0 +1,158 @@
+{
+  "kind": "token-due-diligence",
+  "generatedAt": "2026-12-07T09:36:30.747Z",
+  "subject": {
+    "id": "jimmy-rustles",
+    "name": "Jimmy Rustles",
+    "symbol": "JIMMY",
+    "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump"
+  },
+  "score": 29,
+  "scoreOutOf": 85,
+  "verdict": "HIGHER RISK PROFILE — multiple failed checks; treat with caution.",
+  "scoreBreakdown": {
+    "Market & liquidity": 10,
+    "Price behaviour": 0,
+    "Holder concentration": 18.8,
+    "Mint & freeze safety": null,
+    "Community interest": 0
+  },
+  "scoreWeights": {
+    "Market & liquidity": 30,
+    "Price behaviour": 20,
+    "Holder concentration": 25,
+    "Mint & freeze safety": 15,
+    "Community interest": 10
+  },
+  "facts": {
+    "id": "jimmy-rustles",
+    "name": "Jimmy Rustles",
+    "symbol": "JIMMY",
+    "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+    "genesisDate": null,
+    "marketCapRank": 5080,
+    "priceUsd": 0.00013304,
+    "marketCapUsd": 124507,
+    "fullyDilutedValuationUsd": 124507,
+    "volume24hUsd": 146086,
+    "circulatingSupply": 933780431.365094,
+    "totalSupply": 933780431.365094,
+    "athUsd": 0.00225436,
+    "athChangePct": -94.09852,
+    "change24hPct": -25.41851,
+    "change30dPct": null,
+    "marketCount": 5,
+    "communityScore": null,
+    "developerScore": null,
+    "watchlistUsers": 32,
+    "sentimentUpPct": null,
+    "homepage": null,
+    "volatility90d": 6.9546986091361305,
+    "maxDrawdown90d": -0.9139463478454956,
+    "days": 14,
+    "firstClose": 0.0013827771475409375,
+    "lastClose": 0.00013304049363352779
+  },
+  "holderShares": {
+    "top1Share": 0.13941499999999998,
+    "top10Share": 0.373928,
+    "top20Share": null,
+    "accountsSeen": 10,
+    "source": "coingecko-onchain"
+  },
+  "mintInfo": {
+    "error": "Solana RPC getAccountInfo failed on 1 endpoint(s): fetch failed"
+  },
+  "checks": [
+    {
+      "name": "Market capitalisation",
+      "section": "Market & liquidity",
+      "status": "fail",
+      "value": 124507,
+      "detail": "< $100M — small-cap, high slippage risk.",
+      "source": "CoinGecko coin data (market_data)"
+    },
+    {
+      "name": "24h volume / market cap",
+      "section": "Market & liquidity",
+      "status": "pass",
+      "value": 1.173315556555053,
+      "detail": "117.33% daily turnover (pass ≥ 5%, warn ≥ 1%).",
+      "source": "CoinGecko coin data (market_data)"
+    },
+    {
+      "name": "Listed markets (tickers)",
+      "section": "Market & liquidity",
+      "status": "fail",
+      "value": 5,
+      "detail": "Distinct trading pairs reported by CoinGecko (pass ≥ 50, warn ≥ 10).",
+      "source": "CoinGecko tickers"
+    },
+    {
+      "name": "Annualised volatility (90d)",
+      "section": "Price behaviour",
+      "status": "fail",
+      "value": 6.9546986091361305,
+      "detail": "695% annualised from daily log returns (pass ≤ 80%, warn ≤ 150%).",
+      "source": "CoinGecko market_chart, 90d daily prices"
+    },
+    {
+      "name": "Max drawdown (90d)",
+      "section": "Price behaviour",
+      "status": "fail",
+      "value": -0.9139463478454956,
+      "detail": "-91.4% peak-to-trough in the last 90 days (pass ≥ −30%, warn ≥ −60%).",
+      "source": "CoinGecko market_chart, 90d daily prices"
+    },
+    {
+      "name": "Top-10 accounts share of supply",
+      "section": "Holder concentration",
+      "status": "warn",
+      "value": 0.373928,
+      "detail": "37.4% of supply sits in the 10 largest token accounts (pass ≤ 35%, warn ≤ 60%). Largest *accounts* include exchange, LP and custody wallets — an upper bound on holder concentration, not a count of people.",
+      "source": "Solana RPC getTokenLargestAccounts"
+    },
+    {
+      "name": "Largest account share",
+      "section": "Holder concentration",
+      "status": "pass",
+      "value": 0.13941499999999998,
+      "detail": "13.9% in the single largest account (pass ≤ 15%, warn ≤ 30%). Largest *accounts* include exchange, LP and custody wallets — an upper bound on holder concentration, not a count of people.",
+      "source": "Solana RPC getTokenLargestAccounts"
+    },
+    {
+      "name": "CoinGecko watchlist users",
+      "section": "Community interest",
+      "status": "fail",
+      "value": 32,
+      "detail": "32 users track this token on CoinGecko (pass ≥ 100k, warn ≥ 10k).",
+      "source": "CoinGecko coin data"
+    }
+  ],
+  "sources": [
+    {
+      "label": "CoinGecko coin by Solana contract",
+      "url": "https://pro-api.coingecko.com/api/v3/coins/solana/contract/38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump",
+      "fetchedAt": "2026-12-07T09:36:17.338Z",
+      "fromCache": false
+    },
+    {
+      "label": "CoinGecko market_chart 90d",
+      "url": "https://pro-api.coingecko.com/api/v3/coins/jimmy-rustles/market_chart?vs_currency=usd&days=90",
+      "fetchedAt": "2026-12-07T09:36:17.628Z",
+      "fromCache": false
+    },
+    {
+      "label": "CoinGecko onchain top_holders",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump/top_holders",
+      "fetchedAt": "2026-12-07T09:36:30.726Z",
+      "fromCache": false
+    }
+  ],
+  "notes": [
+    "Largest token accounts include exchange, liquidity-pool and custody wallets; concentration figures are an upper bound, not a count of individual holders.",
+    "Scores are a transparent rules checklist over public data — a research aid, not investment advice.",
+    "Data: CoinGecko API and Solana mainnet RPC. Figures are as of the fetch timestamps listed under Sources."
+  ],
+  "markdown": "# Due-Diligence Memo — Jimmy Rustles (JIMMY)\n\nGenerated: 2026-12-07T09:36:30.747Z\nSolana mint: `38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump`\nCoinGecko id: `jimmy-rustles` · market-cap rank #5080\n\n## Verdict\n**Score: 29 points (of 85 available — sections without data are excluded, see checklist) — HIGHER RISK PROFILE — multiple failed checks; treat with caution.**\n\n| Section | Weight | Points |\n|---|---|---|\n| Market & liquidity | 30 | 10 |\n| Price behaviour | 20 | 0 |\n| Holder concentration | 25 | 18.8 |\n| Mint & freeze safety | 15 | n/a |\n| Community interest | 10 | 0 |\n\n## Key figures\n- Price: $0.000133 (24h -25.4%, 30d n/a)\n- Market cap: $124,507 · FDV: $124,507 · 24h volume: $146,086\n- ATH: $0.00225 (-94.1% from ATH)\n- 90d annualised volatility: 695% · max drawdown 90d: -91.4% (14 daily closes)\n- Holder concentration: top-1 13.9% · top-10 37.4% · top-20 n/a (source publishes top 10 accounts) of supply\n\n## Checklist\n| Check | Section | Status | Detail |\n|---|---|---|---|\n| Market capitalisation | Market & liquidity | FAIL | < $100M — small-cap, high slippage risk. |\n| 24h volume / market cap | Market & liquidity | PASS | 117.33% daily turnover (pass ≥ 5%, warn ≥ 1%). |\n| Listed markets (tickers) | Market & liquidity | FAIL | Distinct trading pairs reported by CoinGecko (pass ≥ 50, warn ≥ 10). |\n| Annualised volatility (90d) | Price behaviour | FAIL | 695% annualised from daily log returns (pass ≤ 80%, warn ≤ 150%). |\n| Max drawdown (90d) | Price behaviour | FAIL | -91.4% peak-to-trough in the last 90 days (pass ≥ −30%, warn ≥ −60%). |\n| Top-10 accounts share of supply | Holder concentration | WARN | 37.4% of supply sits in the 10 largest token accounts (pass ≤ 35%, warn ≤ 60%). Largest *accounts* include exchange, LP and custody wallets — an upper bound on holder concentration, not a count of people. |\n| Largest account share | Holder concentration | PASS | 13.9% in the single largest account (pass ≤ 15%, warn ≤ 30%). Largest *accounts* include exchange, LP and custody wallets — an upper bound on holder concentration, not a count of people. |\n| CoinGecko watchlist users | Community interest | FAIL | 32 users track this token on CoinGecko (pass ≥ 100k, warn ≥ 10k). |\n\n## Notes & caveats\n- Largest token accounts include exchange, liquidity-pool and custody wallets; concentration figures are an upper bound, not a count of individual holders.\n- Scores are a transparent rules checklist over public data — a research aid, not investment advice.\n- Data: CoinGecko API and Solana mainnet RPC. Figures are as of the fetch timestamps listed under Sources.\n\n## Sources\n- CoinGecko coin by Solana contract: https://pro-api.coingecko.com/api/v3/coins/solana/contract/38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump — fetched 2026-12-07T09:36:17.338Z\n- CoinGecko market_chart 90d: https://pro-api.coingecko.com/api/v3/coins/jimmy-rustles/market_chart?vs_currency=usd&days=90 — fetched 2026-12-07T09:36:17.628Z\n- CoinGecko onchain top_holders: https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump/top_holders — fetched 2026-12-07T09:36:30.726Z\n\nData provided by CoinGecko API and Solana mainnet RPC."
+}

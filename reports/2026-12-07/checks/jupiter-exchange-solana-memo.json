@@ -1,0 +1,199 @@
+{
+  "kind": "token-due-diligence",
+  "generatedAt": "2026-12-07T09:35:27.707Z",
+  "subject": {
+    "id": "jupiter-exchange-solana",
+    "name": "Jupiter",
+    "symbol": "JUP",
+    "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+  },
+  "score": 66,
+  "scoreOutOf": 100,
+  "verdict": "MIXED PROFILE — material risks flagged below; deeper manual review warranted.",
+  "scoreBreakdown": {
+    "Market & liquidity": 25,
+    "Price behaviour": 10,
+    "Holder concentration": 6.3,
+    "Mint & freeze safety": 15,
+    "Community interest": 10
+  },
+  "scoreWeights": {
+    "Market & liquidity": 30,
+    "Price behaviour": 20,
+    "Holder concentration": 25,
+    "Mint & freeze safety": 15,
+    "Community interest": 10
+  },
+  "facts": {
+    "id": "jupiter-exchange-solana",
+    "name": "Jupiter",
+    "symbol": "JUP",
+    "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+    "genesisDate": null,
+    "marketCapRank": 80,
+    "priceUsd": 0.212945,
+    "marketCapUsd": 706842927,
+    "fullyDilutedValuationUsd": 1461118716,
+    "volume24hUsd": 55067509,
+    "circulatingSupply": 3319369204.37,
+    "totalSupply": 6861485465.182749,
+    "athUsd": 2,
+    "athChangePct": -89.35282,
+    "change24hPct": 10.38295,
+    "change30dPct": -11.95903,
+    "marketCount": 100,
+    "communityScore": null,
+    "developerScore": null,
+    "watchlistUsers": 139017,
+    "sentimentUpPct": 66.67,
+    "homepage": null,
+    "volatility90d": 1.0963842271407702,
+    "maxDrawdown90d": -0.4945843560397998,
+    "days": 91,
+    "firstClose": 0.2413720120496348,
+    "lastClose": 0.2131729600458546
+  },
+  "holderShares": {
+    "top1Share": 0.24776,
+    "top10Share": 0.646818,
+    "top20Share": null,
+    "accountsSeen": 10,
+    "source": "coingecko-onchain"
+  },
+  "mintInfo": {
+    "decimals": 6,
+    "supplyRaw": "6861485377971785",
+    "mintAuthority": null,
+    "freezeAuthority": null
+  },
+  "checks": [
+    {
+      "name": "Market capitalisation",
+      "section": "Market & liquidity",
+      "status": "warn",
+      "value": 706842927,
+      "detail": "$100M–$1B — mid-cap, thinner books.",
+      "source": "CoinGecko coin data (market_data)"
+    },
+    {
+      "name": "24h volume / market cap",
+      "section": "Market & liquidity",
+      "status": "pass",
+      "value": 0.07790628850700801,
+      "detail": "7.79% daily turnover (pass ≥ 5%, warn ≥ 1%).",
+      "source": "CoinGecko coin data (market_data)"
+    },
+    {
+      "name": "Listed markets (tickers)",
+      "section": "Market & liquidity",
+      "status": "pass",
+      "value": 100,
+      "detail": "Distinct trading pairs reported by CoinGecko (pass ≥ 50, warn ≥ 10).",
+      "source": "CoinGecko tickers"
+    },
+    {
+      "name": "Annualised volatility (90d)",
+      "section": "Price behaviour",
+      "status": "warn",
+      "value": 1.0963842271407702,
+      "detail": "110% annualised from daily log returns (pass ≤ 80%, warn ≤ 150%).",
+      "source": "CoinGecko market_chart, 90d daily prices"
+    },
+    {
+      "name": "Max drawdown (90d)",
+      "section": "Price behaviour",
+      "status": "warn",
+      "value": -0.4945843560397998,
+      "detail": "-49.5% peak-to-trough in the last 90 days (pass ≥ −30%, warn ≥ −60%).",
+      "source": "CoinGecko market_chart, 90d daily prices"
+    },
+    {
+      "name": "30d price change",
+      "section": "Price behaviour",
+      "status": "info",
+      "value": -11.95903,
+      "detail": "-12.0% over 30 days (informational, not scored as good/bad).",
+      "source": "CoinGecko coin data (market_data)"
+    },
+    {
+      "name": "Top-10 accounts share of supply",
+      "section": "Holder concentration",
+      "status": "fail",
+      "value": 0.646818,
+      "detail": "64.7% of supply sits in the 10 largest token accounts (pass ≤ 35%, warn ≤ 60%). Largest *accounts* include exchange, LP and custody wallets — an upper bound on holder concentration, not a count of people.",
+      "source": "Solana RPC getTokenLargestAccounts"
+    },
+    {
+      "name": "Largest account share",
+      "section": "Holder concentration",
+      "status": "warn",
+      "value": 0.24776,
+      "detail": "24.8% in the single largest account (pass ≤ 15%, warn ≤ 30%). Largest *accounts* include exchange, LP and custody wallets — an upper bound on holder concentration, not a count of people.",
+      "source": "Solana RPC getTokenLargestAccounts"
+    },
+    {
+      "name": "Mint authority",
+      "section": "Mint & freeze safety",
+      "status": "pass",
+      "value": null,
+      "detail": "Renounced — no one can mint new supply.",
+      "source": "Solana RPC getAccountInfo (mint)"
+    },
+    {
+      "name": "Freeze authority",
+      "section": "Mint & freeze safety",
+      "status": "pass",
+      "value": null,
+      "detail": "Renounced — holders cannot be frozen out of their tokens.",
+      "source": "Solana RPC getAccountInfo (mint)"
+    },
+    {
+      "name": "CoinGecko watchlist users",
+      "section": "Community interest",
+      "status": "pass",
+      "value": 139017,
+      "detail": "139,017 users track this token on CoinGecko (pass ≥ 100k, warn ≥ 10k).",
+      "source": "CoinGecko coin data"
+    },
+    {
+      "name": "CoinGecko sentiment votes (up)",
+      "section": "Community interest",
+      "status": "info",
+      "value": 66.67,
+      "detail": "66.67% of CoinGecko votes are positive (informational — vote counts can be small).",
+      "source": "CoinGecko coin data"
+    }
+  ],
+  "sources": [
+    {
+      "label": "CoinGecko coin by Solana contract",
+      "url": "https://pro-api.coingecko.com/api/v3/coins/solana/contract/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN",
+      "fetchedAt": "2026-12-07T09:32:08.370Z",
+      "fromCache": true
+    },
+    {
+      "label": "CoinGecko market_chart 90d",
+      "url": "https://pro-api.coingecko.com/api/v3/coins/jupiter-exchange-solana/market_chart?vs_currency=usd&days=90",
+      "fetchedAt": "2026-12-07T09:32:08.763Z",
+      "fromCache": true
+    },
+    {
+      "label": "Solana RPC getAccountInfo (mint)",
+      "url": "https://api.mainnet-beta.solana.com",
+      "fetchedAt": "2026-12-07T08:52:13.545Z",
+      "fromCache": false
+    },
+    {
+      "label": "CoinGecko onchain top_holders",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/top_holders",
+      "fetchedAt": "2026-12-07T08:52:27.268Z",
+      "fromCache": true
+    }
+  ],
+  "notes": [
+    "Largest token accounts include exchange, liquidity-pool and custody wallets; concentration figures are an upper bound, not a count of individual holders.",
+    "Scores are a transparent rules checklist over public data — a research aid, not investment advice.",
+    "Data: CoinGecko API and Solana mainnet RPC. Figures are as of the fetch timestamps listed under Sources."
+  ],
+  "markdown": "# Due-Diligence Memo — Jupiter (JUP)\n\nGenerated: 2026-12-07T09:35:27.707Z\nSolana mint: `JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN`\nCoinGecko id: `jupiter-exchange-solana` · market-cap rank #80\n\n## Verdict\n**Score: 66 points / 100 — MIXED PROFILE — material risks flagged below; deeper manual review warranted.**\n\n| Section | Weight | Points |\n|---|---|---|\n| Market & liquidity | 30 | 25 |\n| Price behaviour | 20 | 10 |\n| Holder concentration | 25 | 6.3 |\n| Mint & freeze safety | 15 | 15 |\n| Community interest | 10 | 10 |\n\n## Key figures\n- Price: $0.213 (24h 10.4%, 30d -12.0%)\n- Market cap: $706,842,927 · FDV: $1,461,118,716 · 24h volume: $55,067,509\n- ATH: $2 (-89.4% from ATH)\n- 90d annualised volatility: 110% · max drawdown 90d: -49.5% (91 daily closes)\n- Holder concentration: top-1 24.8% · top-10 64.7% · top-20 n/a (source publishes top 10 accounts) of supply\n- Mint authority: renounced (null) · Freeze authority: renounced (null) · decimals 6\n\n## Checklist\n| Check | Section | Status | Detail |\n|---|---|---|---|\n| Market capitalisation | Market & liquidity | WARN | $100M–$1B — mid-cap, thinner books. |\n| 24h volume / market cap | Market & liquidity | PASS | 7.79% daily turnover (pass ≥ 5%, warn ≥ 1%). |\n| Listed markets (tickers) | Market & liquidity | PASS | Distinct trading pairs reported by CoinGecko (pass ≥ 50, warn ≥ 10). |\n| Annualised volatility (90d) | Price behaviour | WARN | 110% annualised from daily log returns (pass ≤ 80%, warn ≤ 150%). |\n| Max drawdown (90d) | Price behaviour | WARN | -49.5% peak-to-trough in the last 90 days (pass ≥ −30%, warn ≥ −60%). |\n| 30d price change | Price behaviour | INFO | -12.0% over 30 days (informational, not scored as good/bad). |\n| Top-10 accounts share of supply | Holder concentration | FAIL | 64.7% of supply sits in the 10 largest token accounts (pass ≤ 35%, warn ≤ 60%). Largest *accounts* include exchange, LP and custody wallets — an upper bound on holder concentration, not a count of people. |\n| Largest account share | Holder concentration | WARN | 24.8% in the single largest account (pass ≤ 15%, warn ≤ 30%). Largest *accounts* include exchange, LP and custody wallets — an upper bound on holder concentration, not a count of people. |\n| Mint authority | Mint & freeze safety | PASS | Renounced — no one can mint new supply. |\n| Freeze authority | Mint & freeze safety | PASS | Renounced — holders cannot be frozen out of their tokens. |\n| CoinGecko watchlist users | Community interest | PASS | 139,017 users track this token on CoinGecko (pass ≥ 100k, warn ≥ 10k). |\n| CoinGecko sentiment votes (up) | Community interest | INFO | 66.67% of CoinGecko votes are positive (informational — vote counts can be small). |\n\n## Notes & caveats\n- Largest token accounts include exchange, liquidity-pool and custody wallets; concentration figures are an upper bound, not a count of individual holders.\n- Scores are a transparent rules checklist over public data — a research aid, not investment advice.\n- Data: CoinGecko API and Solana mainnet RPC. Figures are as of the fetch timestamps listed under Sources.\n\n## Sources\n- CoinGecko coin by Solana contract: https://pro-api.coingecko.com/api/v3/coins/solana/contract/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN — fetched 2026-12-07T09:32:08.370Z (disk cache)\n- CoinGecko market_chart 90d: https://pro-api.coingecko.com/api/v3/coins/jupiter-exchange-solana/market_chart?vs_currency=usd&days=90 — fetched 2026-12-07T09:32:08.763Z (disk cache)\n- Solana RPC getAccountInfo (mint): https://api.mainnet-beta.solana.com — fetched 2026-12-07T08:52:13.545Z\n- CoinGecko onchain top_holders: https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/top_holders — fetched 2026-12-07T08:52:27.268Z (disk cache)\n\nData provided by CoinGecko API and Solana mainnet RPC."
+}

@@ -1,0 +1,28 @@
+{
+  "verdict": "CAUTION",
+  "score": 41,
+  "rawScore": 41,
+  "scoreOutOf": 100,
+  "missingSections": [],
+  "line": "Some real risks showed up. Read the reasons below and think twice before buying.",
+  "reasons": [
+    "Just 10 wallets hold 77.0% of all the coins — if a few of them sell, the price can crash.",
+    "This coin is worth only $8.6M in total — very small, so prices swing hard and selling can be difficult.",
+    "Its price swings wildly — at this pace it moves about 292% in a year."
+  ],
+  "token": {
+    "id": "ava-ai",
+    "name": "Ava AI",
+    "symbol": "AVA",
+    "mint": "DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump"
+  },
+  "facts": {
+    "priceUsd": 0.00856069,
+    "marketCapUsd": 8553752,
+    "volume24hUsd": 17545693,
+    "top10Share": 0.769525,
+    "mintAuthority": null,
+    "freezeAuthority": null
+  },
+  "generatedAt": "2026-12-07T09:35:55.115Z"
+}

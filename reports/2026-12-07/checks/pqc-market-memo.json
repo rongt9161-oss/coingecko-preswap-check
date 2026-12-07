@@ -1,0 +1,166 @@
+{
+  "kind": "token-due-diligence",
+  "generatedAt": "2026-12-07T09:36:45.094Z",
+  "subject": {
+    "id": "pqc-market",
+    "name": "pqc.market",
+    "symbol": "PQC",
+    "mint": "7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh"
+  },
+  "score": 23,
+  "scoreOutOf": 85,
+  "verdict": "HIGHER RISK PROFILE — multiple failed checks; treat with caution.",
+  "scoreBreakdown": {
+    "Market & liquidity": 10,
+    "Price behaviour": 0,
+    "Holder concentration": 12.5,
+    "Mint & freeze safety": null,
+    "Community interest": 0
+  },
+  "scoreWeights": {
+    "Market & liquidity": 30,
+    "Price behaviour": 20,
+    "Holder concentration": 25,
+    "Mint & freeze safety": 15,
+    "Community interest": 10
+  },
+  "facts": {
+    "id": "pqc-market",
+    "name": "pqc.market",
+    "symbol": "PQC",
+    "mint": "7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh",
+    "genesisDate": null,
+    "marketCapRank": 4870,
+    "priceUsd": 0.00014931,
+    "marketCapUsd": 142833,
+    "fullyDilutedValuationUsd": 142833,
+    "volume24hUsd": 126323,
+    "circulatingSupply": 956631338.164116,
+    "totalSupply": 956631338.164116,
+    "athUsd": 0.0023069,
+    "athChangePct": -93.52754,
+    "change24hPct": -12.75879,
+    "change30dPct": 381.70636,
+    "marketCount": 5,
+    "communityScore": null,
+    "developerScore": null,
+    "watchlistUsers": 33,
+    "sentimentUpPct": null,
+    "homepage": "https://pqc.market",
+    "volatility90d": 11.919837662623165,
+    "maxDrawdown90d": -0.9913253472517373,
+    "days": 60,
+    "firstClose": 0.0016613999430259514,
+    "lastClose": 0.00014945310184504788
+  },
+  "holderShares": {
+    "top1Share": 0.15726,
+    "top10Share": 0.35087099999999993,
+    "top20Share": null,
+    "accountsSeen": 10,
+    "source": "coingecko-onchain"
+  },
+  "mintInfo": {
+    "error": "Solana RPC getAccountInfo failed on 1 endpoint(s): fetch failed"
+  },
+  "checks": [
+    {
+      "name": "Market capitalisation",
+      "section": "Market & liquidity",
+      "status": "fail",
+      "value": 142833,
+      "detail": "< $100M — small-cap, high slippage risk.",
+      "source": "CoinGecko coin data (market_data)"
+    },
+    {
+      "name": "24h volume / market cap",
+      "section": "Market & liquidity",
+      "status": "pass",
+      "value": 0.8844104653686473,
+      "detail": "88.44% daily turnover (pass ≥ 5%, warn ≥ 1%).",
+      "source": "CoinGecko coin data (market_data)"
+    },
+    {
+      "name": "Listed markets (tickers)",
+      "section": "Market & liquidity",
+      "status": "fail",
+      "value": 5,
+      "detail": "Distinct trading pairs reported by CoinGecko (pass ≥ 50, warn ≥ 10).",
+      "source": "CoinGecko tickers"
+    },
+    {
+      "name": "Annualised volatility (90d)",
+      "section": "Price behaviour",
+      "status": "fail",
+      "value": 11.919837662623165,
+      "detail": "1192% annualised from daily log returns (pass ≤ 80%, warn ≤ 150%).",
+      "source": "CoinGecko market_chart, 90d daily prices"
+    },
+    {
+      "name": "Max drawdown (90d)",
+      "section": "Price behaviour",
+      "status": "fail",
+      "value": -0.9913253472517373,
+      "detail": "-99.1% peak-to-trough in the last 90 days (pass ≥ −30%, warn ≥ −60%).",
+      "source": "CoinGecko market_chart, 90d daily prices"
+    },
+    {
+      "name": "30d price change",
+      "section": "Price behaviour",
+      "status": "info",
+      "value": 381.70636,
+      "detail": "+381.7% over 30 days (informational, not scored as good/bad).",
+      "source": "CoinGecko coin data (market_data)"
+    },
+    {
+      "name": "Top-10 accounts share of supply",
+      "section": "Holder concentration",
+      "status": "warn",
+      "value": 0.35087099999999993,
+      "detail": "35.1% of supply sits in the 10 largest token accounts (pass ≤ 35%, warn ≤ 60%). Largest *accounts* include exchange, LP and custody wallets — an upper bound on holder concentration, not a count of people.",
+      "source": "Solana RPC getTokenLargestAccounts"
+    },
+    {
+      "name": "Largest account share",
+      "section": "Holder concentration",
+      "status": "warn",
+      "value": 0.15726,
+      "detail": "15.7% in the single largest account (pass ≤ 15%, warn ≤ 30%). Largest *accounts* include exchange, LP and custody wallets — an upper bound on holder concentration, not a count of people.",
+      "source": "Solana RPC getTokenLargestAccounts"
+    },
+    {
+      "name": "CoinGecko watchlist users",
+      "section": "Community interest",
+      "status": "fail",
+      "value": 33,
+      "detail": "33 users track this token on CoinGecko (pass ≥ 100k, warn ≥ 10k).",
+      "source": "CoinGecko coin data"
+    }
+  ],
+  "sources": [
+    {
+      "label": "CoinGecko coin by Solana contract",
+      "url": "https://pro-api.coingecko.com/api/v3/coins/solana/contract/7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh",
+      "fetchedAt": "2026-12-07T09:36:31.588Z",
+      "fromCache": false
+    },
+    {
+      "label": "CoinGecko market_chart 90d",
+      "url": "https://pro-api.coingecko.com/api/v3/coins/pqc-market/market_chart?vs_currency=usd&days=90",
+      "fetchedAt": "2026-12-07T09:36:31.964Z",
+      "fromCache": false
+    },
+    {
+      "label": "CoinGecko onchain top_holders",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh/top_holders",
+      "fetchedAt": "2026-12-07T09:36:45.059Z",
+      "fromCache": false
+    }
+  ],
+  "notes": [
+    "Largest token accounts include exchange, liquidity-pool and custody wallets; concentration figures are an upper bound, not a count of individual holders.",
+    "Scores are a transparent rules checklist over public data — a research aid, not investment advice.",
+    "Data: CoinGecko API and Solana mainnet RPC. Figures are as of the fetch timestamps listed under Sources."
+  ],
+  "markdown": "# Due-Diligence Memo — pqc.market (PQC)\n\nGenerated: 2026-12-07T09:36:45.094Z\nSolana mint: `7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh`\nCoinGecko id: `pqc-market` · market-cap rank #4870\n\n## Verdict\n**Score: 23 points (of 85 available — sections without data are excluded, see checklist) — HIGHER RISK PROFILE — multiple failed checks; treat with caution.**\n\n| Section | Weight | Points |\n|---|---|---|\n| Market & liquidity | 30 | 10 |\n| Price behaviour | 20 | 0 |\n| Holder concentration | 25 | 12.5 |\n| Mint & freeze safety | 15 | n/a |\n| Community interest | 10 | 0 |\n\n## Key figures\n- Price: $0.000149 (24h -12.8%, 30d 381.7%)\n- Market cap: $142,833 · FDV: $142,833 · 24h volume: $126,323\n- ATH: $0.00231 (-93.5% from ATH)\n- 90d annualised volatility: 1192% · max drawdown 90d: -99.1% (60 daily closes)\n- Holder concentration: top-1 15.7% · top-10 35.1% · top-20 n/a (source publishes top 10 accounts) of supply\n\n## Checklist\n| Check | Section | Status | Detail |\n|---|---|---|---|\n| Market capitalisation | Market & liquidity | FAIL | < $100M — small-cap, high slippage risk. |\n| 24h volume / market cap | Market & liquidity | PASS | 88.44% daily turnover (pass ≥ 5%, warn ≥ 1%). |\n| Listed markets (tickers) | Market & liquidity | FAIL | Distinct trading pairs reported by CoinGecko (pass ≥ 50, warn ≥ 10). |\n| Annualised volatility (90d) | Price behaviour | FAIL | 1192% annualised from daily log returns (pass ≤ 80%, warn ≤ 150%). |\n| Max drawdown (90d) | Price behaviour | FAIL | -99.1% peak-to-trough in the last 90 days (pass ≥ −30%, warn ≥ −60%). |\n| 30d price change | Price behaviour | INFO | +381.7% over 30 days (informational, not scored as good/bad). |\n| Top-10 accounts share of supply | Holder concentration | WARN | 35.1% of supply sits in the 10 largest token accounts (pass ≤ 35%, warn ≤ 60%). Largest *accounts* include exchange, LP and custody wallets — an upper bound on holder concentration, not a count of people. |\n| Largest account share | Holder concentration | WARN | 15.7% in the single largest account (pass ≤ 15%, warn ≤ 30%). Largest *accounts* include exchange, LP and custody wallets — an upper bound on holder concentration, not a count of people. |\n| CoinGecko watchlist users | Community interest | FAIL | 33 users track this token on CoinGecko (pass ≥ 100k, warn ≥ 10k). |\n\n## Notes & caveats\n- Largest token accounts include exchange, liquidity-pool and custody wallets; concentration figures are an upper bound, not a count of individual holders.\n- Scores are a transparent rules checklist over public data — a research aid, not investment advice.\n- Data: CoinGecko API and Solana mainnet RPC. Figures are as of the fetch timestamps listed under Sources.\n\n## Sources\n- CoinGecko coin by Solana contract: https://pro-api.coingecko.com/api/v3/coins/solana/contract/7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh — fetched 2026-12-07T09:36:31.588Z\n- CoinGecko market_chart 90d: https://pro-api.coingecko.com/api/v3/coins/pqc-market/market_chart?vs_currency=usd&days=90 — fetched 2026-12-07T09:36:31.964Z\n- CoinGecko onchain top_holders: https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh/top_holders — fetched 2026-12-07T09:36:45.059Z\n\nData provided by CoinGecko API and Solana mainnet RPC."
+}

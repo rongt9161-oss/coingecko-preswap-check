@@ -1,0 +1,199 @@
+{
+  "kind": "token-due-diligence",
+  "generatedAt": "2026-12-07T09:35:55.115Z",
+  "subject": {
+    "id": "ava-ai",
+    "name": "Ava AI",
+    "symbol": "AVA",
+    "mint": "DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump"
+  },
+  "score": 41,
+  "scoreOutOf": 100,
+  "verdict": "HIGHER RISK PROFILE — multiple failed checks; treat with caution.",
+  "scoreBreakdown": {
+    "Market & liquidity": 15,
+    "Price behaviour": 5,
+    "Holder concentration": 6.3,
+    "Mint & freeze safety": 15,
+    "Community interest": 0
+  },
+  "scoreWeights": {
+    "Market & liquidity": 30,
+    "Price behaviour": 20,
+    "Holder concentration": 25,
+    "Mint & freeze safety": 15,
+    "Community interest": 10
+  },
+  "facts": {
+    "id": "ava-ai",
+    "name": "Ava AI",
+    "symbol": "AVA",
+    "mint": "DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump",
+    "genesisDate": null,
+    "marketCapRank": 1142,
+    "priceUsd": 0.00856069,
+    "marketCapUsd": 8553752,
+    "fullyDilutedValuationUsd": 8553752,
+    "volume24hUsd": 17545693,
+    "circulatingSupply": 999189782.748811,
+    "totalSupply": 999189782.748811,
+    "athUsd": 0.331799,
+    "athChangePct": -97.41992,
+    "change24hPct": -4.01551,
+    "change30dPct": 32.42925,
+    "marketCount": 16,
+    "communityScore": null,
+    "developerScore": null,
+    "watchlistUsers": 6630,
+    "sentimentUpPct": 75,
+    "homepage": "https://www.holoworld.com/",
+    "volatility90d": 2.9213320356135424,
+    "maxDrawdown90d": -0.5506639692440358,
+    "days": 91,
+    "firstClose": 0.00868761980477474,
+    "lastClose": 0.008548164235073825
+  },
+  "holderShares": {
+    "top1Share": 0.17366199999999998,
+    "top10Share": 0.769525,
+    "top20Share": null,
+    "accountsSeen": 10,
+    "source": "coingecko-onchain"
+  },
+  "mintInfo": {
+    "decimals": 6,
+    "supplyRaw": "999189782748811",
+    "mintAuthority": null,
+    "freezeAuthority": null
+  },
+  "checks": [
+    {
+      "name": "Market capitalisation",
+      "section": "Market & liquidity",
+      "status": "fail",
+      "value": 8553752,
+      "detail": "< $100M — small-cap, high slippage risk.",
+      "source": "CoinGecko coin data (market_data)"
+    },
+    {
+      "name": "24h volume / market cap",
+      "section": "Market & liquidity",
+      "status": "pass",
+      "value": 2.0512276951681554,
+      "detail": "205.12% daily turnover (pass ≥ 5%, warn ≥ 1%).",
+      "source": "CoinGecko coin data (market_data)"
+    },
+    {
+      "name": "Listed markets (tickers)",
+      "section": "Market & liquidity",
+      "status": "warn",
+      "value": 16,
+      "detail": "Distinct trading pairs reported by CoinGecko (pass ≥ 50, warn ≥ 10).",
+      "source": "CoinGecko tickers"
+    },
+    {
+      "name": "Annualised volatility (90d)",
+      "section": "Price behaviour",
+      "status": "fail",
+      "value": 2.9213320356135424,
+      "detail": "292% annualised from daily log returns (pass ≤ 80%, warn ≤ 150%).",
+      "source": "CoinGecko market_chart, 90d daily prices"
+    },
+    {
+      "name": "Max drawdown (90d)",
+      "section": "Price behaviour",
+      "status": "warn",
+      "value": -0.5506639692440358,
+      "detail": "-55.1% peak-to-trough in the last 90 days (pass ≥ −30%, warn ≥ −60%).",
+      "source": "CoinGecko market_chart, 90d daily prices"
+    },
+    {
+      "name": "30d price change",
+      "section": "Price behaviour",
+      "status": "info",
+      "value": 32.42925,
+      "detail": "+32.4% over 30 days (informational, not scored as good/bad).",
+      "source": "CoinGecko coin data (market_data)"
+    },
+    {
+      "name": "Top-10 accounts share of supply",
+      "section": "Holder concentration",
+      "status": "fail",
+      "value": 0.769525,
+      "detail": "77.0% of supply sits in the 10 largest token accounts (pass ≤ 35%, warn ≤ 60%). Largest *accounts* include exchange, LP and custody wallets — an upper bound on holder concentration, not a count of people.",
+      "source": "Solana RPC getTokenLargestAccounts"
+    },
+    {
+      "name": "Largest account share",
+      "section": "Holder concentration",
+      "status": "warn",
+      "value": 0.17366199999999998,
+      "detail": "17.4% in the single largest account (pass ≤ 15%, warn ≤ 30%). Largest *accounts* include exchange, LP and custody wallets — an upper bound on holder concentration, not a count of people.",
+      "source": "Solana RPC getTokenLargestAccounts"
+    },
+    {
+      "name": "Mint authority",
+      "section": "Mint & freeze safety",
+      "status": "pass",
+      "value": null,
+      "detail": "Renounced — no one can mint new supply.",
+      "source": "Solana RPC getAccountInfo (mint)"
+    },
+    {
+      "name": "Freeze authority",
+      "section": "Mint & freeze safety",
+      "status": "pass",
+      "value": null,
+      "detail": "Renounced — holders cannot be frozen out of their tokens.",
+      "source": "Solana RPC getAccountInfo (mint)"
+    },
+    {
+      "name": "CoinGecko watchlist users",
+      "section": "Community interest",
+      "status": "fail",
+      "value": 6630,
+      "detail": "6,630 users track this token on CoinGecko (pass ≥ 100k, warn ≥ 10k).",
+      "source": "CoinGecko coin data"
+    },
+    {
+      "name": "CoinGecko sentiment votes (up)",
+      "section": "Community interest",
+      "status": "info",
+      "value": 75,
+      "detail": "75% of CoinGecko votes are positive (informational — vote counts can be small).",
+      "source": "CoinGecko coin data"
+    }
+  ],
+  "sources": [
+    {
+      "label": "CoinGecko coin by Solana contract",
+      "url": "https://pro-api.coingecko.com/api/v3/coins/solana/contract/DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump",
+      "fetchedAt": "2026-12-07T09:32:35.815Z",
+      "fromCache": true
+    },
+    {
+      "label": "CoinGecko market_chart 90d",
+      "url": "https://pro-api.coingecko.com/api/v3/coins/ava-ai/market_chart?vs_currency=usd&days=90",
+      "fetchedAt": "2026-12-07T09:32:36.212Z",
+      "fromCache": true
+    },
+    {
+      "label": "Solana RPC getAccountInfo (mint)",
+      "url": "https://api.mainnet-beta.solana.com",
+      "fetchedAt": "2026-12-07T08:51:24.106Z",
+      "fromCache": false
+    },
+    {
+      "label": "CoinGecko onchain top_holders",
+      "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump/top_holders",
+      "fetchedAt": "2026-12-07T08:51:37.726Z",
+      "fromCache": true
+    }
+  ],
+  "notes": [
+    "Largest token accounts include exchange, liquidity-pool and custody wallets; concentration figures are an upper bound, not a count of individual holders.",
+    "Scores are a transparent rules checklist over public data — a research aid, not investment advice.",
+    "Data: CoinGecko API and Solana mainnet RPC. Figures are as of the fetch timestamps listed under Sources."
+  ],
+  "markdown": "# Due-Diligence Memo — Ava AI (AVA)\n\nGenerated: 2026-12-07T09:35:55.115Z\nSolana mint: `DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump`\nCoinGecko id: `ava-ai` · market-cap rank #1142\n\n## Verdict\n**Score: 41 points / 100 — HIGHER RISK PROFILE — multiple failed checks; treat with caution.**\n\n| Section | Weight | Points |\n|---|---|---|\n| Market & liquidity | 30 | 15 |\n| Price behaviour | 20 | 5 |\n| Holder concentration | 25 | 6.3 |\n| Mint & freeze safety | 15 | 15 |\n| Community interest | 10 | 0 |\n\n## Key figures\n- Price: $0.00856 (24h -4.0%, 30d 32.4%)\n- Market cap: $8,553,752 · FDV: $8,553,752 · 24h volume: $17,545,693\n- ATH: $0.332 (-97.4% from ATH)\n- 90d annualised volatility: 292% · max drawdown 90d: -55.1% (91 daily closes)\n- Holder concentration: top-1 17.4% · top-10 77.0% · top-20 n/a (source publishes top 10 accounts) of supply\n- Mint authority: renounced (null) · Freeze authority: renounced (null) · decimals 6\n\n## Checklist\n| Check | Section | Status | Detail |\n|---|---|---|---|\n| Market capitalisation | Market & liquidity | FAIL | < $100M — small-cap, high slippage risk. |\n| 24h volume / market cap | Market & liquidity | PASS | 205.12% daily turnover (pass ≥ 5%, warn ≥ 1%). |\n| Listed markets (tickers) | Market & liquidity | WARN | Distinct trading pairs reported by CoinGecko (pass ≥ 50, warn ≥ 10). |\n| Annualised volatility (90d) | Price behaviour | FAIL | 292% annualised from daily log returns (pass ≤ 80%, warn ≤ 150%). |\n| Max drawdown (90d) | Price behaviour | WARN | -55.1% peak-to-trough in the last 90 days (pass ≥ −30%, warn ≥ −60%). |\n| 30d price change | Price behaviour | INFO | +32.4% over 30 days (informational, not scored as good/bad). |\n| Top-10 accounts share of supply | Holder concentration | FAIL | 77.0% of supply sits in the 10 largest token accounts (pass ≤ 35%, warn ≤ 60%). Largest *accounts* include exchange, LP and custody wallets — an upper bound on holder concentration, not a count of people. |\n| Largest account share | Holder concentration | WARN | 17.4% in the single largest account (pass ≤ 15%, warn ≤ 30%). Largest *accounts* include exchange, LP and custody wallets — an upper bound on holder concentration, not a count of people. |\n| Mint authority | Mint & freeze safety | PASS | Renounced — no one can mint new supply. |\n| Freeze authority | Mint & freeze safety | PASS | Renounced — holders cannot be frozen out of their tokens. |\n| CoinGecko watchlist users | Community interest | FAIL | 6,630 users track this token on CoinGecko (pass ≥ 100k, warn ≥ 10k). |\n| CoinGecko sentiment votes (up) | Community interest | INFO | 75% of CoinGecko votes are positive (informational — vote counts can be small). |\n\n## Notes & caveats\n- Largest token accounts include exchange, liquidity-pool and custody wallets; concentration figures are an upper bound, not a count of individual holders.\n- Scores are a transparent rules checklist over public data — a research aid, not investment advice.\n- Data: CoinGecko API and Solana mainnet RPC. Figures are as of the fetch timestamps listed under Sources.\n\n## Sources\n- CoinGecko coin by Solana contract: https://pro-api.coingecko.com/api/v3/coins/solana/contract/DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump — fetched 2026-12-07T09:32:35.815Z (disk cache)\n- CoinGecko market_chart 90d: https://pro-api.coingecko.com/api/v3/coins/ava-ai/market_chart?vs_currency=usd&days=90 — fetched 2026-12-07T09:32:36.212Z (disk cache)\n- Solana RPC getAccountInfo (mint): https://api.mainnet-beta.solana.com — fetched 2026-12-07T08:51:24.106Z\n- CoinGecko onchain top_holders: https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump/top_holders — fetched 2026-12-07T08:51:37.726Z (disk cache)\n\nData provided by CoinGecko API and Solana mainnet RPC."
+}

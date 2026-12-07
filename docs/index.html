@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check Before You Buy — one-screen pre-swap safety check for Solana tokens</title>
+<style>
+  :root { --bg:#0b1020; --card:#141a2e; --line:#26304f; --txt:#e8ecf6; --dim:#9aa7c7; --ok:#3ecf8e; --warn:#f5b544; --fail:#f45d6a; }
+  * { box-sizing:border-box; } body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--txt); }
+  main { max-width:680px; margin:0 auto; padding:40px 20px 48px; }
+  h1 { font-size:28px; margin:0 0 8px; } .sub { color:var(--dim); font-size:15px; line-height:1.6; margin:0 0 24px; }
+  form { display:flex; gap:10px; } input { flex:1; min-width:0; padding:13px 14px; font-size:15px; border:1px solid var(--line); border-radius:10px; background:#0e1428; color:var(--txt); }
+  input::placeholder { color:#5c6a8c; } button { padding:13px 22px; font-size:15px; font-weight:700; border:0; border-radius:10px; background:#6ea8fe; color:#081020; cursor:pointer; }
+  button:disabled { opacity:.55; cursor:wait; }
+  .examples { margin-top:12px; font-size:13.5px; color:var(--dim); }
+  .examples button { padding:4px 10px; font-size:13px; font-weight:600; background:transparent; color:#6ea8fe; border:1px solid var(--line); border-radius:20px; margin-left:6px; cursor:pointer; }
+  #result { display:none; margin-top:26px; }
+  .badge { display:inline-block; font-size:22px; font-weight:800; letter-spacing:.04em; padding:8px 18px; border-radius:10px; }
+  .badge.SAFE { background:#0f2e22; color:var(--ok); border:1px solid var(--ok); }
+  .badge.CAUTION { background:#33270a; color:var(--warn); border:1px solid var(--warn); }
+  .badge.AVOID { background:#3a1218; color:var(--fail); border:1px solid var(--fail); }
+  .score { margin-top:14px; font-size:15px; } .score b { font-size:20px; }
+  .bar { height:10px; background:#232c4a; border-radius:5px; margin-top:8px; max-width:420px; } .bar > div { height:10px; border-radius:5px; }
+  .line { margin-top:12px; font-size:15px; line-height:1.55; }
+  .reasons { margin:16px 0 0; padding:0; list-style:none; }
+  .reasons li { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-top:10px; font-size:15px; line-height:1.55; }
+  .facts { margin-top:18px; font-size:13.5px; color:var(--dim); line-height:1.7; }
+  .facts b { color:var(--txt); }
+  .warnbox { margin-top:14px; background:#33270a; border:1px solid var(--warn); border-radius:10px; padding:11px 14px; font-size:14px; line-height:1.55; }
+  .note { margin-top:14px; font-size:13px; color:var(--dim); line-height:1.6; }
+  .bands { margin-top:26px; border-top:1px solid var(--line); padding-top:16px; font-size:13.5px; color:var(--dim); line-height:1.8; }
+  .foot { color:var(--dim); font-size:12.5px; margin-top:26px; line-height:1.6; }
+  #status { margin-top:14px; font-size:14px; color:var(--dim); }
+  .err { color:var(--fail); }
+</style></head>
+<body><main>
+<h1>🔍 Check Before You Buy</h1>
+<p class="sub">Paste a Solana token address before you swap. In a few seconds you get a plain-language
+verdict — <b style="color:var(--ok)">SAFE</b>, <b style="color:var(--warn)">CAUTION</b> or
+<b style="color:var(--fail)">AVOID</b> — and up to three reasons in plain English. No jargon, no charts,
+no wallet needed. Built for people new to crypto.</p>
+<form id="f">
+  <input id="mint" type="text" autocomplete="off" spellcheck="false"
+    placeholder="Paste a Solana token address, e.g. EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" aria-label="Solana token address">
+  <button id="go" type="submit">Check</button>
+</form>
+<p class="examples">Try one:
+  <button type="button" data-mint="38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump">Risky one: Jimmy Rustles</button>
+  <button type="button" data-mint="DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump">Middle one: AVA</button>
+  <button type="button" data-mint="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">Safe one: USDC</button>
+</p>
+<p id="status" role="status"></p>
+<section id="result" aria-live="polite">
+  <span class="badge" id="badge"></span>
+  <p class="score"><b id="score"></b> <span id="token"></span></p>
+  <div class="bar"><div id="barfill"></div></div>
+  <p class="line" id="line"></p>
+  <ul class="reasons" id="reasons"></ul>
+  <div class="warnbox" id="warnbox" style="display:none"></div>
+  <p class="facts" id="facts"></p>
+  <p class="note" id="note"></p>
+</section>
+<div class="bands">
+  <b>How the verdict works</b><br>
+  Every token is run through the same transparent checklist over live CoinGecko data and Solana
+  on-chain facts: market &amp; liquidity (30), price behaviour (20), holder concentration (25),
+  mint &amp; freeze safety (15), community interest (10). The score is 0–100:
+  <b style="color:var(--ok)">SAFE ≥ 70</b> · <b style="color:var(--warn)">CAUTION 40–69</b> ·
+  <b style="color:var(--fail)">AVOID &lt; 40</b>. If a check has no data it is left out and the
+  score is rescaled — and the page says so.
+</div>
+<p class="foot">A research aid, not investment advice. Scores are a checklist over public data, not a
+guarantee.<br>
+Data provided by <a href="https://www.coingecko.com">CoinGecko</a> API and Solana mainnet RPC.
+Built for the CoinGecko Long Tail hackathon (Consumer Apps track).<br>
+<span id="mode"></span></p>
+</main>
+<script>
+const EXAMPLES = {
+  "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump": {
+  "verdict": "AVOID",
+  "score": 34,
+  "rawScore": 29,
+  "scoreOutOf": 85,
+  "missingSections": [
+    "Mint & freeze safety"
+  ],
+  "line": "Multiple serious risks. For most people, the safer move is not to buy this one.",
+  "reasons": [
+    "This coin is worth only $124.5K in total — very small, so prices swing hard and selling can be difficult.",
+    "It is only listed on 5 exchanges — few places to buy or sell.",
+    "Its price swings wildly — at this pace it moves about 695% in a year."
+  ],
+  "token": {
+    "id": "jimmy-rustles",
+    "name": "Jimmy Rustles",
+    "symbol": "JIMMY",
+    "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump"
+  },
+  "facts": {
+    "priceUsd": 0.00013304,
+    "marketCapUsd": 124507,
+    "volume24hUsd": 146086,
+    "top10Share": 0.373928,
+    "mintAuthority": null,
+    "freezeAuthority": null
+  },
+  "generatedAt": "2026-12-07T09:36:30.747Z"
+},
+  "DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump": {
+  "verdict": "CAUTION",
+  "score": 41,
+  "rawScore": 41,
+  "scoreOutOf": 100,
+  "missingSections": [],
+  "line": "Some real risks showed up. Read the reasons below and think twice before buying.",
+  "reasons": [
+    "Just 10 wallets hold 77.0% of all the coins — if a few of them sell, the price can crash.",
+    "This coin is worth only $8.6M in total — very small, so prices swing hard and selling can be difficult.",
+    "Its price swings wildly — at this pace it moves about 292% in a year."
+  ],
+  "token": {
+    "id": "ava-ai",
+    "name": "Ava AI",
+    "symbol": "AVA",
+    "mint": "DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump"
+  },
+  "facts": {
+    "priceUsd": 0.00856069,
+    "marketCapUsd": 8553752,
+    "volume24hUsd": 17545693,
+    "top10Share": 0.769525,
+    "mintAuthority": null,
+    "freezeAuthority": null
+  },
+  "generatedAt": "2026-12-07T09:35:55.115Z"
+},
+  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": {
+  "verdict": "SAFE",
+  "score": 76,
+  "rawScore": 76,
+  "scoreOutOf": 100,
+  "missingSections": [],
+  "line": "Looks OK on today’s checks. Still do your own research before buying.",
+  "reasons": [
+    "The creators can still print new coins whenever they want — your share could be watered down.",
+    "The creators can freeze your coins, so you might not be able to move or sell them.",
+    "Just 10 wallets hold 39.1% of all the coins — if a few of them sell, the price can crash."
+  ],
+  "token": {
+    "id": "usd-coin",
+    "name": "USDC",
+    "symbol": "USDC",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+  },
+  "facts": {
+    "priceUsd": 0.99977,
+    "marketCapUsd": 68958767321,
+    "volume24hUsd": 17036402660,
+    "top10Share": 0.391383,
+    "mintAuthority": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+    "freezeAuthority": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar"
+  },
+  "generatedAt": "2026-12-07T09:35:41.188Z"
+}
+};
+const COLORS = { SAFE: '#3ecf8e', CAUTION: '#f5b544', AVOID: '#f45d6a' };
+const $ = (id) => document.getElementById(id);
+const usd = (v) => {
+  if (v == null) return 'n/a';
+  if (v >= 1e9) return '$' + (v / 1e9).toFixed(2) + 'B';
+  if (v >= 1e6) return '$' + (v / 1e6).toFixed(1) + 'M';
+  if (v >= 1e3) return '$' + (v / 1e3).toFixed(1) + 'K';
+  if (v >= 1) return '$' + v.toFixed(2);
+  return '$' + v.toPrecision(3);
+};
+const pct = (v) => (v == null ? 'n/a' : (v * 100).toFixed(1) + '%');
+const shortAddr = (a) => (a && a.length > 12 ? a.slice(0, 6) + '…' + a.slice(-4) : (a || 'n/a'));
+
+function render(v, live) {
+  const b = $('badge');
+  b.textContent = v.verdict;
+  b.className = 'badge ' + v.verdict;
+  $('token').textContent = '— ' + v.token.name + ' (' + v.token.symbol + ')';
+  $('score').textContent = v.score + ' / 100';
+  const fill = $('barfill');
+  fill.style.width = v.score + '%';
+  fill.style.background = COLORS[v.verdict];
+  $('line').textContent = v.line;
+  $('reasons').innerHTML = v.reasons.map((r) => '<li>' + r.replace(/</g, '&lt;') + '</li>').join('');
+  const wb = $('warnbox');
+  if (v.missingSections && v.missingSections.length) {
+    wb.style.display = '';
+    wb.textContent = '⚠️ Could not check this run: ' + v.missingSections.join(', ') +
+      ' — this verdict is provisional. The score is rescaled over the checks that did run.';
+  } else { wb.style.display = 'none'; }
+  const f = v.facts || {};
+  const mintTxt = v.missingSections && v.missingSections.includes('Mint & freeze safety')
+    ? 'couldn\u2019t check this run'
+    : (f.mintAuthority ? 'ACTIVE — creators can print more' : 'renounced — nobody can print more');
+  const freezeTxt = v.missingSections && v.missingSections.includes('Mint & freeze safety')
+    ? 'couldn\u2019t check this run'
+    : (f.freezeAuthority ? 'ACTIVE — creators can freeze accounts' : 'renounced');
+  $('facts').innerHTML =
+    'Price <b>' + usd(f.priceUsd) + '</b> · Market cap <b>' + usd(f.marketCapUsd) + '</b>' +
+    ' · 24h volume <b>' + usd(f.volume24hUsd) + '</b> · Top-10 wallets hold <b>' + pct(f.top10Share) + '</b><br>' +
+    'Mint authority: <b>' + mintTxt + '</b> · Freeze authority: <b>' + freezeTxt + '</b><br>' +
+    'Token address: <b>' + shortAddr(v.token.mint) + '</b>';
+  $('note').textContent = live
+    ? 'Checked live just now (' + v.generatedAt + ').'
+    : 'Pre-run example from the real run on 2026-12-07 (' + v.generatedAt +
+      '). Run the local server (npm start) to check any address live.';
+  $('result').style.display = 'block';
+  $('status').textContent = '';
+}
+
+async function check(mint) {
+  const go = $('go');
+  go.disabled = true;
+  $('status').textContent = 'Checking…';
+  $('result').style.display = 'none';
+  try {
+    const res = await fetch('/api/check?mint=' + encodeURIComponent(mint));
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+    render(data, true);
+  } catch (e) {
+    if (EXAMPLES[mint]) {
+      render(EXAMPLES[mint], false);
+      $('mode').textContent = '';
+    } else {
+      $('status').innerHTML = '<span class="err">Could not check that address live (' +
+        String(e.message || e).replace(/</g, '&lt;') +
+        '). This hosted demo can only show the three pre-run examples — run the local server to check any address.</span>';
+    }
+  } finally { go.disabled = false; }
+}
+
+$('f').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const mint = $('mint').value.trim();
+  if (!mint) { $('status').textContent = 'Paste a Solana token address first.'; return; }
+  check(mint);
+});
+document.querySelectorAll('.examples button').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    $('mint').value = btn.dataset.mint;
+    check(btn.dataset.mint);
+  });
+});
+
+// ?mint=… auto-runs a check (used by the demo video + screenshots);
+// ?example=jimmy|ava|usdc shows a pre-run example without a backend.
+const q = new URLSearchParams(location.search);
+if (q.get('mint')) { $('mint').value = q.get('mint'); check(q.get('mint')); }
+else if (q.get('example') === 'jimmy') { $('mint').value = '38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump'; render(EXAMPLES['38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump'], false); }
+else if (q.get('example') === 'ava') { $('mint').value = 'DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump'; render(EXAMPLES['DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump'], false); }
+else if (q.get('example') === 'usdc') { $('mint').value = 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'; render(EXAMPLES['EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v'], false); }
+</script>
+</body></html>

@@ -1,0 +1,28 @@
+{
+  "verdict": "SAFE",
+  "score": 76,
+  "rawScore": 76,
+  "scoreOutOf": 100,
+  "missingSections": [],
+  "line": "Looks OK on today’s checks. Still do your own research before buying.",
+  "reasons": [
+    "The creators can still print new coins whenever they want — your share could be watered down.",
+    "The creators can freeze your coins, so you might not be able to move or sell them.",
+    "Just 10 wallets hold 39.1% of all the coins — if a few of them sell, the price can crash."
+  ],
+  "token": {
+    "id": "usd-coin",
+    "name": "USDC",
+    "symbol": "USDC",
+    "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+  },
+  "facts": {
+    "priceUsd": 0.99977,
+    "marketCapUsd": 68958767321,
+    "volume24hUsd": 17036402660,
+    "top10Share": 0.391383,
+    "mintAuthority": "BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+    "freezeAuthority": "7dGbd2QZcCKcTndnHcTL8q7SMVXAkp688NTQYwrRCrar"
+  },
+  "generatedAt": "2026-12-07T09:35:41.188Z"
+}

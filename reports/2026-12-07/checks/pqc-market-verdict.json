@@ -1,0 +1,30 @@
+{
+  "verdict": "AVOID",
+  "score": 27,
+  "rawScore": 23,
+  "scoreOutOf": 85,
+  "missingSections": [
+    "Mint & freeze safety"
+  ],
+  "line": "Multiple serious risks. For most people, the safer move is not to buy this one.",
+  "reasons": [
+    "This coin is worth only $142.8K in total — very small, so prices swing hard and selling can be difficult.",
+    "It is only listed on 5 exchanges — few places to buy or sell.",
+    "Its price swings wildly — at this pace it moves about 1192% in a year."
+  ],
+  "token": {
+    "id": "pqc-market",
+    "name": "pqc.market",
+    "symbol": "PQC",
+    "mint": "7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh"
+  },
+  "facts": {
+    "priceUsd": 0.00014931,
+    "marketCapUsd": 142833,
+    "volume24hUsd": 126323,
+    "top10Share": 0.35087099999999993,
+    "mintAuthority": null,
+    "freezeAuthority": null
+  },
+  "generatedAt": "2026-12-07T09:36:45.094Z"
+}

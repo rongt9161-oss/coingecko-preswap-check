@@ -1,0 +1,28 @@
+{
+  "verdict": "SAFE",
+  "score": 79,
+  "rawScore": 79,
+  "scoreOutOf": 100,
+  "missingSections": [],
+  "line": "Looks OK on today’s checks. Still do your own research before buying.",
+  "reasons": [
+    "Just 10 wallets hold 40.8% of all the coins — if a few of them sell, the price can crash.",
+    "This coin is worth $176.1M in total — on the smaller side, so expect choppy prices.",
+    "Its price swings wildly — at this pace it moves about 98% in a year."
+  ],
+  "token": {
+    "id": "bonk",
+    "name": "Bonk",
+    "symbol": "BONK",
+    "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+  },
+  "facts": {
+    "priceUsd": 0.000002,
+    "marketCapUsd": 176134568,
+    "volume24hUsd": 24459459,
+    "top10Share": 0.407816,
+    "mintAuthority": null,
+    "freezeAuthority": null
+  },
+  "generatedAt": "2026-12-07T09:35:14.223Z"
+}

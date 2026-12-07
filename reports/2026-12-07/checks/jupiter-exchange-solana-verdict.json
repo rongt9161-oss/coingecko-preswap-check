@@ -1,0 +1,28 @@
+{
+  "verdict": "CAUTION",
+  "score": 66,
+  "rawScore": 66,
+  "scoreOutOf": 100,
+  "missingSections": [],
+  "line": "Some real risks showed up. Read the reasons below and think twice before buying.",
+  "reasons": [
+    "Just 10 wallets hold 64.7% of all the coins — if a few of them sell, the price can crash.",
+    "One single wallet holds 24.8% of all the coins.",
+    "This coin is worth $706.8M in total — on the smaller side, so expect choppy prices."
+  ],
+  "token": {
+    "id": "jupiter-exchange-solana",
+    "name": "Jupiter",
+    "symbol": "JUP",
+    "mint": "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN"
+  },
+  "facts": {
+    "priceUsd": 0.212945,
+    "marketCapUsd": 706842927,
+    "volume24hUsd": 55067509,
+    "top10Share": 0.646818,
+    "mintAuthority": null,
+    "freezeAuthority": null
+  },
+  "generatedAt": "2026-12-07T09:35:27.707Z"
+}

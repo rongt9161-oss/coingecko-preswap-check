@@ -1,0 +1,30 @@
+{
+  "verdict": "AVOID",
+  "score": 34,
+  "rawScore": 29,
+  "scoreOutOf": 85,
+  "missingSections": [
+    "Mint & freeze safety"
+  ],
+  "line": "Multiple serious risks. For most people, the safer move is not to buy this one.",
+  "reasons": [
+    "This coin is worth only $124.5K in total — very small, so prices swing hard and selling can be difficult.",
+    "It is only listed on 5 exchanges — few places to buy or sell.",
+    "Its price swings wildly — at this pace it moves about 695% in a year."
+  ],
+  "token": {
+    "id": "jimmy-rustles",
+    "name": "Jimmy Rustles",
+    "symbol": "JIMMY",
+    "mint": "38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump"
+  },
+  "facts": {
+    "priceUsd": 0.00013304,
+    "marketCapUsd": 124507,
+    "volume24hUsd": 146086,
+    "top10Share": 0.373928,
+    "mintAuthority": null,
+    "freezeAuthority": null
+  },
+  "generatedAt": "2026-12-07T09:36:30.747Z"
+}
