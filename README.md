@@ -25,10 +25,8 @@ new to crypto use it without help?*
   `/api/health` returns `{"ok":true}`).
 - **Demo video (≤ 3 min):** [video/preswap-check-demo.mp4](video/preswap-check-demo.mp4)
   — screen walkthrough (risky mint → AVOID → USDC → SAFE → AVA
-  CAUTION), with burned-in captions. Not yet on YouTube; upload as
-  unlisted before filing. Narration script:
-  [video/narration-script.md](video/narration-script.md) (narration
-  audio pending — see RESULTS.md).
+  CAUTION), with burned-in captions and English narration (115 s).
+  Also on YouTube (unlisted): https://www.youtube.com/watch?v=OHz4jwaYXYA
 - **Screenshots:** see below.
 
 ## Screenshots
